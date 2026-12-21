@@ -13,118 +13,26 @@
 <meta property="og:type" content="profile">
 <meta property="og:image" content="https://ptothandras.com/assets/portre.jpg?v=2">
 <link rel="canonical" href="https://ptothandras.com/">
+<link rel="alternate" hreflang="hu" href="https://ptothandras.com/">
+<link rel="alternate" hreflang="en" href="https://ptothandras.com/en/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23fff' text-anchor='middle'%3EPTA%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --bg: #f7f5f0;
-    --fg: #1d1d1b;
-    --muted: #6b6860;
-    --line: #e2ded4;
-    --card: #ffffff;
-    --accent: #1f3a5f;
-    --thumb: #ebe7de;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #161614;
-      --fg: #ecebe6;
-      --muted: #9b998f;
-      --line: #2c2b28;
-      --card: #1e1e1b;
-      --accent: #8fb3e0;
-      --thumb: #2a2926;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 56px; }
-  header { display: flex; align-items: center; gap: 22px; margin: 0 0 48px; }
-  .portrait { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; background: var(--thumb); }
-  h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 400;
-    font-size: 2.6rem;
-    line-height: 1.1;
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-  h2 {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    font-weight: 600;
-    margin: 0 0 14px;
-  }
-  h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
-  section { margin-bottom: 52px; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-
-  .profiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 10px; }
-  .profiles a {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 14px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    color: var(--fg);
-  }
-  .profiles a:hover { border-color: var(--accent); text-decoration: none; }
-  .profiles b { font-weight: 400; display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
-  .ico { width: 20px; height: 20px; fill: currentColor; flex: none; }
-  .profiles span { color: var(--muted); font-size: 0.82rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-  .projects .card { display: flex; flex-direction: column; }
-  .cover { display: block; aspect-ratio: 1200 / 630; background: var(--thumb); }
-  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cover.icon { display: flex; align-items: center; justify-content: center; background: #1f201d; }
-  .cover.icon img { width: 96px; height: 96px; border-radius: 22px; }
-  .body { padding: 14px 16px 16px; }
-  .body p { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; }
-  .links { font-size: 0.9rem; }
-  .links a + a::before { content: "·"; color: var(--muted); margin: 0 8px; display: inline-block; }
-
-  .earlier { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-  .earlier .card { padding: 16px; }
-  .mono {
-    width: 40px; height: 40px; border-radius: 10px; margin-bottom: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font: 600 0.95rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #fff;
-  }
-  .earlier p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-
-  .podcasts { display: grid; gap: 12px; }
-  .podcasts a { display: flex; align-items: center; gap: 16px; padding: 12px; color: var(--fg); }
-  .podcasts a:hover { border-color: var(--accent); text-decoration: none; }
-  .podcasts img { width: 76px; height: 76px; border-radius: 8px; object-fit: cover; flex: none; background: var(--thumb); }
-  .podcasts small { display: block; color: var(--muted); font-size: 0.82rem; margin-bottom: 2px; }
-  .podcasts strong { font-weight: 500; line-height: 1.35; display: block; }
-
-  @media (max-width: 520px) {
-    main { padding-top: 40px; }
-    header { gap: 16px; }
-    .portrait { width: 72px; height: 72px; }
-    h1 { font-size: 2rem; }
-    .projects { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 </head>
 <body>
 <main>
   <header>
-    <img class="portrait" src="assets/portre.jpg?v=2" alt="" width="96" height="96">
+    <img class="portrait" src="/assets/portre.jpg?v=2" alt="" width="112" height="112">
     <h1>P. Tóth András</h1>
+    <details class="lang">
+      <summary aria-label="Nyelv">Magyar</summary>
+      <ul>
+        <li><span aria-current="page">Magyar</span></li>
+        <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </details>
   </header>
 
   <section aria-labelledby="profilok">
@@ -144,7 +52,7 @@
     <h2 id="projektek">Projektek</h2>
     <ul class="projects">
       <li class="card">
-        <a class="cover" href="https://strt.hu/" tabindex="-1" aria-hidden="true"><img src="assets/strt.jpg?v=2" alt="" loading="lazy"></a>
+        <a class="cover" href="https://strt.hu/" tabindex="-1" aria-hidden="true"><img src="/assets/strt.jpg?v=2" alt="" loading="lazy"></a>
         <div class="body">
           <h3>STRT</h3>
           <p>A cégcsoport technológiai vezetője vagyok, mellette AI-t, vevőszerzést, nemzetközi piacra lépést, személyes márkát és évtervezést tanítok cégvezetőknek.</p>
@@ -152,7 +60,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="cover" href="https://voltegyszeregyvaros.com/" tabindex="-1" aria-hidden="true"><img src="assets/volt.jpg?v=2" alt="" loading="lazy"></a>
+        <a class="cover" href="https://voltegyszeregyvaros.com/" tabindex="-1" aria-hidden="true"><img src="/assets/volt.jpg?v=2" alt="" loading="lazy"></a>
         <div class="body">
           <h3>Volt egyszer egy város</h3>
           <p>3D timelapse videók magyar városokról.</p>
@@ -160,7 +68,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="cover" href="https://meetapedia.com/" tabindex="-1" aria-hidden="true"><img src="assets/kozossegek.jpg?v=2" alt="" loading="lazy"></a>
+        <a class="cover" href="https://meetapedia.com/" tabindex="-1" aria-hidden="true"><img src="/assets/kozossegek.jpg?v=2" alt="" loading="lazy"></a>
         <div class="body">
           <h3>meetapedia.com és közösségek.com</h3>
           <p>Helyi közösségek nyílt katalógusa.</p>
@@ -168,7 +76,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="cover" href="https://yearcompass.com/" tabindex="-1" aria-hidden="true"><img src="assets/yearcompass.jpg?v=2" alt="" loading="lazy"></a>
+        <a class="cover" href="https://yearcompass.com/" tabindex="-1" aria-hidden="true"><img src="/assets/yearcompass.jpg?v=2" alt="" loading="lazy"></a>
         <div class="body">
           <h3>YearCompass</h3>
           <p>Ingyenes évtervező füzet.</p>
@@ -176,7 +84,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="cover" href="https://chromewebstore.google.com/detail/ai-usage-timeline-%E2%80%93-claud/pakalpjlkpcabadlkmbglcafigpjkocm" tabindex="-1" aria-hidden="true"><img src="assets/aiusage.jpg?v=2" alt="" loading="lazy"></a>
+        <a class="cover" href="https://chromewebstore.google.com/detail/ai-usage-timeline-%E2%80%93-claud/pakalpjlkpcabadlkmbglcafigpjkocm" tabindex="-1" aria-hidden="true"><img src="/assets/aiusage.jpg?v=2" alt="" loading="lazy"></a>
         <div class="body">
           <h3>AI usage timeline</h3>
           <p>Claude- és a Codex keret grafikonon.</p>
@@ -210,9 +118,9 @@
   <section aria-labelledby="podcastok">
     <h2 id="podcastok">Podcastok</h2>
     <ul class="podcasts">
-      <li><a class="card" href="https://karizma.hu/podcast/p-toth-andras/"><img src="assets/karizma.jpg?v=2" alt="" loading="lazy"><span><small>Karizma Podcast, #111</small><strong>Vállalkozóként nem sprintben, hanem maratonban kell jónak lenni</strong></span></a></li>
-      <li><a class="card" href="https://ced.hu/cedukacio/podcasts/123-hogyan-ne-maradjunk-le-az-ai-forradalomrol-beszelgetes-p-toth-andrassal"><img src="assets/ced.jpg?v=2" alt="" loading="lazy"><span><small>CEDukáció, 4. évad 1. rész</small><strong>Hogyan ne maradjunk le az AI-forradalomról?</strong></span></a></li>
-      <li><a class="card" href="https://www.megoldokk.hu/p-toth-andras-dokksztorik-podcast/"><img src="assets/dokksztorik.jpg?v=2" alt="" loading="lazy"><span><small>Dokksztorik, 5. rész</small><strong>Minden jól működő dolog mögött rengeteg apró, ismétlődő feladat van</strong></span></a></li>
+      <li><a class="card" href="https://karizma.hu/podcast/p-toth-andras/"><img src="/assets/karizma.jpg?v=2" alt="" loading="lazy"><span><small>Karizma Podcast, #111</small><strong>Vállalkozóként nem sprintben, hanem maratonban kell jónak lenni</strong></span></a></li>
+      <li><a class="card" href="https://ced.hu/cedukacio/podcasts/123-hogyan-ne-maradjunk-le-az-ai-forradalomrol-beszelgetes-p-toth-andrassal"><img src="/assets/ced.jpg?v=2" alt="" loading="lazy"><span><small>CEDukáció, 4. évad 1. rész</small><strong>Hogyan ne maradjunk le az AI-forradalomról?</strong></span></a></li>
+      <li><a class="card" href="https://www.megoldokk.hu/p-toth-andras-dokksztorik-podcast/"><img src="/assets/dokksztorik.jpg?v=2" alt="" loading="lazy"><span><small>Dokksztorik, 5. rész</small><strong>Minden jól működő dolog mögött rengeteg apró, ismétlődő feladat van</strong></span></a></li>
     </ul>
   </section>
 

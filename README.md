@@ -33,3 +33,9 @@ Az `assets/` bélyegképeit a `tools/kepek.sh` tölti le a forrásoldalakról (o
 (macOS, `sips`). Új kép: egy sor a szkript listájába, majd `tools/kepek.sh`.
 Ha egy meglévő kép tartalma változik, emeld a `?v=` számot az `index.html` képhivatkozásaiban, különben a Cloudflare
 gyorsítótára a régit adja.
+
+## Nyelvek és stílus
+
+Magyar: `index.html`, angol: `en/index.html`, a fejlécben lenyíló nyelvválasztóval. A két oldal tartalma kézzel
+szinkronban tartandó: ha az egyik szövege változik, a másikat is frissítsd. A közös stílus az `assets/site.css`
+(betűtípus: Bricolage Grotesque, Google Fonts); módosítás után emeld a `site.css?v=` számot mindkét oldalon.
