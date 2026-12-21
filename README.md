@@ -31,3 +31,5 @@ a „Projektek” listában.
 
 Az `assets/` bélyegképeit a `tools/kepek.sh` tölti le a forrásoldalakról (og:image, ikon), és méretezi át
 (macOS, `sips`). Új kép: egy sor a szkript listájába, majd `tools/kepek.sh`.
+Ha egy meglévő kép tartalma változik, emeld a `?v=` számot az `index.html` képhivatkozásaiban, különben a Cloudflare
+gyorsítótára a régit adja.
