@@ -26,3 +26,8 @@ docker build -t ptothandras-com . && docker run --rm -p 8080:80 ptothandras-com
 
 A tartalom az `index.html`-ben van: profil = egy `<li>` a „Közösségi profilok” listában, projekt = egy `<li>`
 a „Projektek” listában.
+
+## Képek
+
+Az `assets/` bélyegképeit a `tools/kepek.sh` tölti le a forrásoldalakról (og:image, ikon), és méretezi át
+(macOS, `sips`). Új kép: egy sor a szkript listájába, majd `tools/kepek.sh`.
